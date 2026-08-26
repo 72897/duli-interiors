@@ -10,6 +10,7 @@ import {
   type StyleId
 } from "@/lib/style-quiz-data";
 import { ConsultForm } from "@/components/consult-form";
+import { getPortalRoot } from "@/lib/portal-root";
 
 function track(event: string, detail?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
@@ -172,9 +173,11 @@ function ResultScreen({
   }, []);
 
   const [contactOpen, setContactOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setPortalRoot(getPortalRoot());
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("lenis-stopped", contactOpen);
@@ -252,7 +255,7 @@ function ResultScreen({
         </button>
       </div>
 
-      {mounted &&
+      {portalRoot &&
         contactOpen &&
         createPortal(
           <div className="sq-contact-overlay" onClick={() => setContactOpen(false)}>
@@ -263,7 +266,7 @@ function ResultScreen({
               <ConsultForm />
             </div>
           </div>,
-          document.body
+          portalRoot
         )}
     </div>
   );
