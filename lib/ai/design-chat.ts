@@ -46,7 +46,7 @@ export async function generateDesign(
   if (!isGeminiConfigured()) return { error: "AI isn’t connected yet." };
 
   // Gate on auth: generation is metered and shouldn't be open to the internet.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const {
       data: { user },

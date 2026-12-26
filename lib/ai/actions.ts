@@ -30,7 +30,7 @@ export async function analyseUpload(
 ): Promise<AnalyseState> {
   if (!isGeminiConfigured()) return { error: "AI isn’t connected yet." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not connected." };
 
   const {

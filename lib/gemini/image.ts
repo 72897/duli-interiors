@@ -6,7 +6,7 @@ import { serverEnv } from "@/lib/env";
  * the browser.
  */
 export const GEMINI_IMAGE_MODEL =
-  process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+  process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-lite-image";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 

@@ -100,7 +100,7 @@ export const IDEA_TEMPLATES: IdeaTemplate[] = [
   t("bd-fluted-bengaluru", "Fluted Oak Master", "bedroom", "modern", "Bengaluru", "premium", "Full-height fluted oak headboard wall, cove lighting, blackout drapes.", "photo-1616594039964-ae9021a400a0"),
   t("bd-luxe-mumbai", "Luxe Velvet Master", "bedroom", "luxe", "Mumbai", "luxury", "Channel-tufted velvet bed, brass reading lights, marble side tables.", "photo-1600566753190-17f0baa2a6c3"),
   t("bd-indian-hyderabad", "Contemporary Indian Master", "bedroom", "contemporary_indian", "Hyderabad", "premium", "Teak headboard, carved jaali screen, handwoven textiles.", "photo-1616137466211-f939a420be84"),
-  t("bd-kids-pune", "Playful Kids' Room", "bedroom", "modern", "Pune", "essential", "Sturdy bunk, chalk wall, durable finishes, rounded edges.", "photo-1631679706909-1844bbd07221"),
+  t("bd-kids-pune", "Playful Kids' Room", "bedroom", "modern", "Pune", "essential", "Sturdy bunk, chalk wall, durable finishes, rounded-sm edges.", "photo-1631679706909-1844bbd07221"),
   t("bd-midcentury-kolkata", "Mid-Century Teak Bedroom", "bedroom", "mid_century", "Kolkata", "premium", "Teak furniture, mustard accents, globe bedside lamps.", "photo-1600607688969-a5bfcd646154"),
   t("bd-classic-lucknow", "Classic Panelled Bedroom", "bedroom", "classic", "Lucknow", "luxury", "Panelled headboard wall, soft gold trims, symmetrical styling.", "photo-1600566752355-35792bedcfea"),
   t("bd-industrial-mumbai", "Industrial Bedroom", "bedroom", "industrial", "Mumbai", "premium", "Concrete-look wall, black metal frame bed, warm layers.", "photo-1571508601891-ca5e7a713859"),

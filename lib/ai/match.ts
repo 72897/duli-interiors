@@ -29,7 +29,7 @@ export type MatchResult = {
 };
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
-const TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || "gemini-2.5-flash";
+const TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || "gemini-3.5-flash-lite";
 
 const PARSE_PROMPT = `
 You read an interior design request from an Indian homeowner and extract a
@@ -80,7 +80,7 @@ const SPACE_WORDS: [string, RegExp][] = [
   ["living_room", /\bliving|lounge|drawing room|tv unit|sofa/i],
 ];
 
-export const inferSpace = (text: string): string | null => {
+const inferSpace = (text: string): string | null => {
   for (const [space, re] of SPACE_WORDS) if (re.test(text)) return space;
   return null;
 };

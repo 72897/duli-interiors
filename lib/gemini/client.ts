@@ -7,7 +7,7 @@ import { serverEnv } from "@/lib/env";
  */
 
 export const GEMINI_VISION_MODEL =
-  process.env.GEMINI_VISION_MODEL || "gemini-2.5-flash";
+  process.env.GEMINI_VISION_MODEL || "gemini-3.5-flash-lite";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 
