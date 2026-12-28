@@ -8,6 +8,17 @@ handover — all in one place.
 Built as a Next.js application backed by Supabase, with row-level security on
 every table and a human review step before any AI concept reaches a customer.
 
+## The problem it solves
+
+Doing up a home means talking to a designer, vendors and contractors at the same time. Plans are in chats, prices in different quotes, and the owner cannot see what is agreed and what is still open.
+
+**What users run into**
+
+- It is hard to picture a room from a floor plan
+- Quotes leave out GST or measure the area differently
+- AI pictures promise things that cannot be built
+- Nobody has the full list of decisions
+
 ## Features
 
 **Marketing site**
@@ -41,7 +52,7 @@ every table and a human review step before any AI concept reaches a customer.
 
 ## Tech stack
 
-- **Framework** — Next.js 14 (App Router), React 18, TypeScript
+- **Framework** — Next.js 16 (App Router), React 19, TypeScript
 - **Styling** — Tailwind CSS with hand-written CSS, GSAP / Lenis motion
 - **Backend** — Supabase (Postgres, Auth, Storage, row-level security)
 - **AI** — Google Gemini (multimodal room analysis)
@@ -51,7 +62,7 @@ every table and a human review step before any AI concept reaches a customer.
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+
 - A Supabase project (Postgres, Auth and Storage)
 
 ### 1. Install
