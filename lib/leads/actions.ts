@@ -27,7 +27,7 @@ export async function setLeadStatus(
     .safeParse({ id, status });
   if (!parsed.success) return { error: "Invalid status." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available right now." };
 
   const { error } = await supabase

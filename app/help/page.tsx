@@ -65,7 +65,7 @@ export default function HelpPage() {
         <PageBackdrop image={BACKDROPS.warm} scrim="light" />
 
         <section className="mx-auto max-w-[1080px] px-6 pb-20 pt-32 md:pt-40">
-          <div className={`mx-auto max-w-[44rem] px-8 py-10 text-center ${GLASS}`}>
+          <div className={`mx-auto max-w-176 px-8 py-10 text-center ${GLASS}`}>
             <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-brass">
               Help &amp; support
             </p>
@@ -100,7 +100,7 @@ export default function HelpPage() {
             })}
           </div>
 
-          <div className="mx-auto mt-10 max-w-[46rem]">
+          <div className="mx-auto mt-10 max-w-184">
             <h2 className="mb-4 font-serif text-[24px]">Common questions</h2>
             <div className="space-y-3">
               {FAQS.map((f) => (

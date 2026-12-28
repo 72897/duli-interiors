@@ -77,7 +77,7 @@ export async function addVendorProduct(
   });
   if (!parsed.success) return { fieldErrors: parsed.error.flatten().fieldErrors };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Catalog isn't available right now." };
 
   const {
@@ -144,7 +144,7 @@ export async function addCatalogItem(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Catalog isn't available right now." };
 
   const { error } = await supabase.from("catalog_items").insert({
@@ -188,7 +188,7 @@ export async function updateMyVendor(input: {
     return { error: parsed.error.issues[0]?.message ?? "Invalid details." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available right now." };
 
   const { error } = await supabase.rpc("update_my_vendor", {
@@ -221,7 +221,7 @@ export async function setVendorApproved(
   const roles = await getMyRoles();
   if (!isAdminRole(roles)) return { error: "Admins only." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available right now." };
 
   const { error } = await supabase

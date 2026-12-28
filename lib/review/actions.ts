@@ -23,7 +23,7 @@ export async function submitProjectForReview(
   if (!z.string().uuid().safeParse(projectId).success) {
     return { error: "Invalid project." };
   }
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { data: project } = await supabase
@@ -91,7 +91,7 @@ export async function reviewAnalysis(
   const roles = await getMyRoles();
   if (!isStaffRole(roles)) return { error: "Reviewers only." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const {
@@ -180,7 +180,7 @@ export async function setProjectStatus(
   const roles = await getMyRoles();
   if (!isStaffRole(roles)) return { error: "Reviewers only." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { data: project } = await supabase

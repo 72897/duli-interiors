@@ -18,12 +18,13 @@ type ProjectRow = {
   created_at: string;
 };
 
-export default async function ProjectsListPage({
-  searchParams,
-}: {
-  searchParams: { created?: string };
-}) {
-  const supabase = createSupabaseServerClient();
+export default async function ProjectsListPage(
+  props: {
+    searchParams: Promise<{ created?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const supabase = await createSupabaseServerClient();
   let projects: ProjectRow[] = [];
   if (supabase) {
     const { data } = await supabase

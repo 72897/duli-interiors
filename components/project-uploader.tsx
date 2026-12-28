@@ -91,7 +91,7 @@ export function ProjectUploader({
         }}
         className={
           "rounded-xl border border-dashed p-6 text-center transition-colors duration-200 " +
-          (dragOver ? "border-olive bg-olive/[0.06]" : "border-stone bg-bg")
+          (dragOver ? "border-olive bg-olive/6" : "border-stone bg-bg")
         }
       >
         <UploadIcon />

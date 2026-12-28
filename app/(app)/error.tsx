@@ -21,7 +21,7 @@ export default function AppError({
   }, [error]);
 
   return (
-    <div className="mx-auto max-w-[34rem] rounded-2xl border border-white/60 bg-white/80 px-8 py-12 text-center backdrop-blur-xl">
+    <div className="mx-auto max-w-136 rounded-2xl border border-white/60 bg-white/80 px-8 py-12 text-center backdrop-blur-xl">
       <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-terracotta/10 text-terracotta">
         <TriangleAlert size={26} strokeWidth={1.6} />
       </span>

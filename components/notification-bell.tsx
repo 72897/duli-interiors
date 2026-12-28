@@ -113,7 +113,7 @@ export function NotificationBell({ items }: { items: NotificationItem[] }) {
         <div
           role="dialog"
           aria-label="Notifications"
-          className="absolute right-0 top-12 z-[60] w-[min(360px,92vw)] overflow-hidden rounded-2xl border border-white/60 bg-white/95 shadow-[0_28px_70px_-26px_rgba(31,31,31,0.55)] backdrop-blur-xl"
+          className="absolute right-0 top-12 z-60 w-[min(360px,92vw)] overflow-hidden rounded-2xl border border-white/60 bg-white/95 shadow-[0_28px_70px_-26px_rgba(31,31,31,0.55)] backdrop-blur-xl"
         >
           <div className="flex items-center justify-between border-b border-ink/[0.07] px-4 py-3">
             <p className="text-[13.5px] font-semibold">
@@ -145,14 +145,14 @@ export function NotificationBell({ items }: { items: NotificationItem[] }) {
                     key={n.id}
                     className={
                       "flex items-start gap-3 px-4 py-3 " +
-                      (read ? "opacity-60" : "bg-brass/[0.04]")
+                      (read ? "opacity-60" : "bg-brass/4")
                     }
                   >
                     <span
                       className={
                         "mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg ring-1 " +
                         (read
-                          ? "bg-ink/[0.05] text-muted ring-ink/[0.06]"
+                          ? "bg-ink/5 text-muted ring-ink/6"
                           : "bg-brass/12 text-brass ring-brass/20")
                       }
                     >
@@ -180,7 +180,7 @@ export function NotificationBell({ items }: { items: NotificationItem[] }) {
                         onClick={() => markRead(n.id)}
                         title="Mark as read"
                         aria-label="Mark as read"
-                        className="mt-0.5 grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
+                        className="mt-0.5 grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full text-muted hover:bg-ink/6 hover:text-ink"
                       >
                         <Check size={14} strokeWidth={2} />
                       </button>
@@ -193,7 +193,7 @@ export function NotificationBell({ items }: { items: NotificationItem[] }) {
 
           <a
             href="/notifications"
-            className="block border-t border-ink/[0.07] px-4 py-2.5 text-center text-[12.5px] font-medium text-olive hover:bg-ink/[0.03]"
+            className="block border-t border-ink/[0.07] px-4 py-2.5 text-center text-[12.5px] font-medium text-olive hover:bg-ink/3"
           >
             View all notifications
           </a>

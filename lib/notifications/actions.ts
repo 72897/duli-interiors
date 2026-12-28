@@ -11,7 +11,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export async function markNotificationRead(
   id: string,
 ): Promise<{ ok?: boolean; error?: string }> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { error } = await supabase
@@ -30,7 +30,7 @@ export async function markAllNotificationsRead(): Promise<{
   ok?: boolean;
   error?: string;
 }> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const {

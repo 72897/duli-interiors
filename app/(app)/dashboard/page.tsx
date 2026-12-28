@@ -30,12 +30,12 @@ const ENTRIES = [
     title: "Idea templates",
     body: "Browse rooms by space and style, then start from one.",
     icon: GridIcon,
-    tint: "from-brass/[0.16]",
+    tint: "from-brass/16",
   },
 ];
 
 export default async function WorkbenchPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   let projects: ProjectRow[] = [];
   let displayName = "there";
@@ -90,7 +90,7 @@ export default async function WorkbenchPage() {
   return (
     <div>
       {/* Profile banner */}
-      <section className="relative overflow-hidden rounded-[22px] border border-stone bg-gradient-to-br from-ink via-[#2a2a27] to-olive px-6 py-7 text-bg shadow-[0_30px_70px_-40px_rgba(31,31,31,0.9)] sm:px-9 sm:py-9">
+      <section className="relative overflow-hidden rounded-[22px] border border-stone bg-linear-to-br from-ink via-[#2a2a27] to-olive px-6 py-7 text-bg shadow-[0_30px_70px_-40px_rgba(31,31,31,0.9)] sm:px-9 sm:py-9">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-brass/25 blur-3xl"
@@ -165,7 +165,7 @@ export default async function WorkbenchPage() {
             <PremiumCard key={e.href} as="a" href={e.href} className="group p-6">
               <span
                 aria-hidden
-                className={`mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${e.tint} to-transparent`}
+                className={`mb-4 grid h-11 w-11 place-items-center rounded-xl bg-linear-to-br ${e.tint} to-transparent`}
               >
                 <Icon />
               </span>
@@ -187,7 +187,7 @@ export default async function WorkbenchPage() {
         <PremiumCard as="a" href="/floor-planner" className="group p-6">
           <span
             aria-hidden
-            className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-terracotta/[0.14] to-transparent"
+            className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-linear-to-br from-terracotta/[0.14] to-transparent"
           >
             <FloorPlanIcon />
           </span>

@@ -51,7 +51,7 @@ export function CommentForm({
         maxLength={2000}
         placeholder="Add a comment for your designer…"
         aria-invalid={!!bodyErr}
-        className="w-full resize-none rounded-xl border border-ink/10 bg-white/60 px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 aria-[invalid=true]:border-terracotta"
+        className="w-full resize-none rounded-xl border border-ink/10 bg-white/60 px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20 aria-invalid:border-terracotta"
       />
 
       {bodyErr && <p className="mt-1.5 text-[12px] text-terracotta">{bodyErr}</p>}

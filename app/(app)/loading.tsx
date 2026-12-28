@@ -10,9 +10,9 @@ export default function AppLoading() {
       <span className="sr-only">Loading…</span>
 
       <div className={`mb-6 px-6 py-5 ${GLASS}`}>
-        <div className="h-3 w-24 animate-pulse rounded-full bg-ink/[0.08]" />
-        <div className="mt-3 h-8 w-64 animate-pulse rounded-lg bg-ink/[0.08]" />
-        <div className="mt-3 h-3 w-[min(420px,80%)] animate-pulse rounded-full bg-ink/[0.06]" />
+        <div className="h-3 w-24 animate-pulse rounded-full bg-ink/8" />
+        <div className="mt-3 h-8 w-64 animate-pulse rounded-lg bg-ink/8" />
+        <div className="mt-3 h-3 w-[min(420px,80%)] animate-pulse rounded-full bg-ink/6" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">

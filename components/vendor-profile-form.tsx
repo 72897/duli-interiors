@@ -6,7 +6,7 @@ import { updateMyVendor } from "@/lib/catalog/actions";
 import { CATALOG_CATEGORIES } from "@/lib/types";
 
 const field =
-  "h-10 w-full rounded-lg border border-ink/10 bg-white/70 px-3 text-[13.5px] focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20";
+  "h-10 w-full rounded-lg border border-ink/10 bg-white/70 px-3 text-[13.5px] focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20";
 
 export function VendorProfileForm({
   initialName,
@@ -79,7 +79,7 @@ export function VendorProfileForm({
                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors " +
                   (on
                     ? "border-olive bg-olive/12 text-olive"
-                    : "border-ink/12 text-ink/70 hover:bg-ink/[0.04]")
+                    : "border-ink/12 text-ink/70 hover:bg-ink/4")
                 }
               >
                 {on && <Check size={12} strokeWidth={2.6} />}

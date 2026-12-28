@@ -6,10 +6,10 @@ import { supabaseUrl, supabaseAnonKey, isSupabaseConfigured } from "@/lib/env";
  * Server Supabase client bound to request cookies (user session, RLS-scoped).
  * Use for all user-context reads/writes. Returns null until configured.
  */
-export function createSupabaseServerClient() {
+export async function createSupabaseServerClient() {
   if (!isSupabaseConfigured) return null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   return createServerClient(supabaseUrl!, supabaseAnonKey!, {
       cookies: {
         getAll() {

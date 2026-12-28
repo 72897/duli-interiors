@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Reset password — Duli Interiors" }
 
 export default async function ForgotPasswordPage() {
   // No reason to reset while signed in — send them to settings instead.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const {
       data: { user },

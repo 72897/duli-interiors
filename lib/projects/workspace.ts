@@ -14,7 +14,7 @@ import type { UploadItem } from "@/components/upload-list";
 
 /** Throws notFound() when RLS withholds the project — an unreadable row is a 404. */
 export async function requireProject(id: string) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) notFound();
 
   const { data } = await supabase
@@ -34,7 +34,7 @@ export async function requireProject(id: string) {
  * display inline.
  */
 export async function loadUploads(projectId: string) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
 
   const { data: uploads } = await supabase

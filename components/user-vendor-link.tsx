@@ -35,7 +35,7 @@ export function UserVendorLink({
         value={value}
         disabled={pending}
         onChange={(e) => onChange(e.target.value)}
-        className="h-8 max-w-[150px] rounded-lg border border-ink/10 bg-white/70 px-2 text-[12px] focus:border-olive focus:outline-none"
+        className="h-8 max-w-[150px] rounded-lg border border-ink/10 bg-white/70 px-2 text-[12px] focus:border-olive focus:outline-hidden"
       >
         <option value="">No vendor org</option>
         {vendors.map((v) => (

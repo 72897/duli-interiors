@@ -15,11 +15,12 @@ const TIER_TONE: Record<BudgetTier, "neutral" | "brass" | "olive"> = {
   luxury: "olive",
 };
 
-export default async function CatalogPage({
-  searchParams,
-}: {
-  searchParams: { category?: string };
-}) {
+export default async function CatalogPage(
+  props: {
+    searchParams: Promise<{ category?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // Only pass through a category the type actually allows — a hand-typed query
   // string must never reach the service layer unvalidated.
   const category = CATALOG_CATEGORIES.find(
@@ -50,7 +51,7 @@ export default async function CatalogPage({
           scroll={false}
           className={
             "cursor-pointer rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors duration-200 " +
-            (!category ? "bg-ink text-bg" : "bg-white/60 text-ink hover:bg-ink/[0.06]")
+            (!category ? "bg-ink text-bg" : "bg-white/60 text-ink hover:bg-ink/6")
           }
         >
           All
@@ -64,7 +65,7 @@ export default async function CatalogPage({
               "cursor-pointer rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors duration-200 " +
               (category === c.value
                 ? "bg-ink text-bg"
-                : "bg-white/60 text-ink hover:bg-ink/[0.06]")
+                : "bg-white/60 text-ink hover:bg-ink/6")
             }
           >
             {c.label}
@@ -89,11 +90,11 @@ export default async function CatalogPage({
                   src={item.imageUrl}
                   alt=""
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-premium group-hover:scale-[1.05]"
+                  className="h-full w-full object-cover transition-transform duration-900 ease-premium group-hover:scale-[1.05]"
                 />
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-ink/45 to-transparent"
                 />
                 <span className="absolute left-3 top-3">
                   <Pill tone={TIER_TONE[item.budgetTier] ?? "neutral"}>

@@ -12,13 +12,14 @@ import { Panel } from "@/components/app-ui";
 
 export const metadata: Metadata = { title: "AI Designs — Duli Interiors" };
 
-export default async function ProjectAIDesignsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectAIDesignsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const { project } = await requireProject(params.id);
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   const uploads = await loadUploads(project.id);
   const photos = uploads.filter((u) => u.bucket === "room-photos");
@@ -53,9 +54,9 @@ export default async function ProjectAIDesignsPage({
           className={
             "rounded-xl border px-4 py-3 text-[13px] " +
             (anyFlagged
-              ? "border-terracotta/30 bg-terracotta/[0.06]"
+              ? "border-terracotta/30 bg-terracotta/6"
               : anyPending
-                ? "border-brass/30 bg-brass/[0.06]"
+                ? "border-brass/30 bg-brass/6"
                 : "border-olive/30 bg-olive/[0.07]")
           }
         >

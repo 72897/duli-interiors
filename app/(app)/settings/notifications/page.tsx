@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function NotificationSettingsPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   let email = true;
   let whatsapp = false;

@@ -22,11 +22,12 @@ const inr = (n: number) =>
     maximumFractionDigits: 0,
   }).format(n);
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const t = templateBySlug(params.slug);
   return {
     title: t ? `${t.title} | Duli Interiors` : "Design | Duli Interiors",
@@ -40,11 +41,12 @@ export async function generateMetadata({
  * clear "use this design" action that seeds a project. NOT an immediate
  * "create project" prompt.
  */
-export default async function DesignDetailPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export default async function DesignDetailPage(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+) {
+  const params = await props.params;
   const t = templateBySlug(params.slug);
   if (!t) notFound();
 
@@ -138,7 +140,7 @@ export default async function DesignDetailPage({
                   href="/catalog"
                   className="group overflow-hidden rounded-xl border border-stone bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-olive"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                  <div className="relative aspect-4/3 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={p.imageUrl}
@@ -167,7 +169,7 @@ export default async function DesignDetailPage({
                     href={`/ideas/${r.slug}`}
                     className="group overflow-hidden rounded-xl border border-stone bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-olive"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden">
+                    <div className="relative aspect-4/3 overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={thumbUrl(r.photoId)}

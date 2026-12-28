@@ -12,14 +12,19 @@ import { GLASS } from "@/components/page-backdrop";
  * re-queries what it needs. That keeps every tab independently correct — and
  * RLS is what scopes the data either way, not this fetch.
  */
-export default async function ProjectLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { id: string };
-}) {
-  const supabase = createSupabaseServerClient();
+export default async function ProjectLayout(
+  props: {
+    children: React.ReactNode;
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
+  const supabase = await createSupabaseServerClient();
   if (!supabase) notFound();
 
   const { data: project } = await supabase

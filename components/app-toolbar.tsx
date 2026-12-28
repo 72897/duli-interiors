@@ -141,7 +141,7 @@ export function AppToolbar({
         >
           <Search size={15} strokeWidth={1.9} />
           <span className="flex-1">Search projects and pages…</span>
-          <kbd className="hidden rounded border border-ink/10 bg-ink/[0.04] px-1.5 py-0.5 font-sans text-[10px] text-muted sm:block">
+          <kbd className="hidden rounded-sm border border-ink/10 bg-ink/4 px-1.5 py-0.5 font-sans text-[10px] text-muted sm:block">
             ⌘K
           </kbd>
         </button>
@@ -171,7 +171,7 @@ export function AppToolbar({
                     key={p.id}
                     role="menuitem"
                     href={`/projects/${p.id}`}
-                    className="block cursor-pointer rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-ink/[0.06]"
+                    className="block cursor-pointer rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-ink/6"
                   >
                     <p className="truncate text-[13px]">{p.name}</p>
                     <p className="text-[11px] text-muted">{p.code}</p>
@@ -205,9 +205,9 @@ export function AppToolbar({
 
       {/* Search palette */}
       {open && (
-        <div className="fixed inset-0 z-[200] flex items-start justify-center pt-[14vh]">
+        <div className="fixed inset-0 z-200 flex items-start justify-center pt-[14vh]">
           <div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/40 backdrop-blur-xs"
             onClick={() => setOpen(false)}
             aria-hidden
           />
@@ -224,7 +224,7 @@ export function AppToolbar({
                 onKeyDown={onSearchKey}
                 placeholder="Search projects and pages…"
                 aria-label="Search"
-                className="h-12 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted"
+                className="h-12 flex-1 bg-transparent text-[14px] outline-hidden placeholder:text-muted"
               />
             </div>
 

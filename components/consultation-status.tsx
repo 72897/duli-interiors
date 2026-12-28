@@ -47,7 +47,7 @@ export function ConsultationStatusControl({
             type="button"
             disabled={pending}
             onClick={() => act("completed")}
-            className={`${btn} border border-ink/10 text-ink hover:bg-ink/[0.06]`}
+            className={`${btn} border border-ink/10 text-ink hover:bg-ink/6`}
           >
             Mark done
           </button>

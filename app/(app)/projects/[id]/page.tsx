@@ -37,12 +37,13 @@ const TIMELINE = [
   { key: "completed", label: "Handover" },
 ];
 
-export default async function ProjectOverviewPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const supabase = createSupabaseServerClient();
+export default async function ProjectOverviewPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
+  const supabase = await createSupabaseServerClient();
   if (!supabase) notFound();
 
   const { data: project } = await supabase
@@ -132,7 +133,7 @@ export default async function ProjectOverviewPage({
                           ? "bg-olive text-bg ring-olive"
                           : current
                             ? "bg-brass text-bg ring-brass"
-                            : "bg-ink/[0.06] ring-ink/10")
+                            : "bg-ink/6 ring-ink/10")
                       }
                     >
                       {done && <CheckCircle2 size={10} strokeWidth={3} />}

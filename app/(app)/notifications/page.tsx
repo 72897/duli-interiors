@@ -79,7 +79,7 @@ export default async function NotificationsPage() {
                     "grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 " +
                     (isUnread
                       ? "bg-brass/12 text-brass ring-brass/20"
-                      : "bg-ink/[0.05] text-muted ring-ink/[0.06]")
+                      : "bg-ink/5 text-muted ring-ink/6")
                   }
                 >
                   <Icon size={17} strokeWidth={1.8} />
@@ -120,7 +120,7 @@ export default async function NotificationsPage() {
                 {n.actionUrl ? (
                   <a
                     href={n.actionUrl}
-                    className="block cursor-pointer transition-colors duration-200 hover:bg-ink/[0.02]"
+                    className="block cursor-pointer transition-colors duration-200 hover:bg-ink/2"
                   >
                     {body}
                   </a>

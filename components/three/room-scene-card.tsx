@@ -16,7 +16,7 @@ const RoomPreview3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-stone/30 to-blush/30">
+      <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-stone/30 to-blush/30">
         <div className="flex items-center gap-2 text-[12px] text-muted">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brass" />
           Building your room…
@@ -47,7 +47,7 @@ export function RoomSceneCard({
   return (
     <div
       className={
-        "relative overflow-hidden rounded-2xl border border-stone bg-gradient-to-br from-white to-bg " +
+        "relative overflow-hidden rounded-2xl border border-stone bg-linear-to-br from-white to-bg " +
         className
       }
     >

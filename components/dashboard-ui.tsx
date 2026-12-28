@@ -28,7 +28,7 @@ export function PageTitle({ children }: { children: ReactNode }) {
 
 export function StatCard({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/70 bg-gradient-to-b from-white to-bg/60 p-5 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-24px_rgba(31,31,31,0.35)] backdrop-blur-xl">
+    <div className="relative overflow-hidden rounded-2xl border border-white/70 bg-linear-to-b from-white to-bg/60 p-5 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-24px_rgba(31,31,31,0.35)] backdrop-blur-xl">
       <span
         aria-hidden
         className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-brass/20 blur-2xl"
@@ -55,7 +55,7 @@ export function EmptyState({
   ctaLabel: string;
 }) {
   return (
-    <div className="relative mt-7 overflow-hidden rounded-[20px] border border-white/70 bg-gradient-to-b from-white to-bg/60 px-6 py-14 text-center shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-30px_rgba(31,31,31,0.35)] backdrop-blur-xl">
+    <div className="relative mt-7 overflow-hidden rounded-[20px] border border-white/70 bg-linear-to-b from-white to-bg/60 px-6 py-14 text-center shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-30px_rgba(31,31,31,0.35)] backdrop-blur-xl">
       {/* A real room, softly — never an empty grey panel. */}
       <span
         aria-hidden
@@ -68,7 +68,7 @@ export function EmptyState({
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-white/85 to-white"
+        className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/70 via-white/85 to-white"
       />
       <div className="relative">
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brass/12 text-brass ring-1 ring-brass/20">
@@ -134,11 +134,11 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           src={cover}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-[900ms] ease-premium group-hover:scale-[1.06]"
+          className="h-full w-full object-cover transition-transform duration-900 ease-premium group-hover:scale-[1.06]"
         />
         <span
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"
+          className="absolute inset-0 bg-linear-to-t from-ink/70 via-ink/10 to-transparent"
         />
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide backdrop-blur-md ${tone}`}
@@ -166,7 +166,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
         {/* Progress — a real signal, not decoration */}
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/[0.07]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-olive to-brass transition-[width] duration-700 ease-premium"
+            className="h-full rounded-full bg-linear-to-r from-olive to-brass transition-[width] duration-700 ease-premium"
             style={{ width: `${Math.max(4, progress)}%` }}
           />
         </div>

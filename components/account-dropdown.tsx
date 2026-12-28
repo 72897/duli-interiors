@@ -73,8 +73,8 @@ function ItemLink({ item, active }: { item: Item; active: boolean }) {
       className={
         "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150 " +
         (active
-          ? "bg-ink/[0.06] text-ink"
-          : "text-ink/80 hover:bg-ink/[0.06] hover:text-ink")
+          ? "bg-ink/6 text-ink"
+          : "text-ink/80 hover:bg-ink/6 hover:text-ink")
       }
     >
       <Icon size={15} strokeWidth={1.9} className="opacity-70" />
@@ -182,7 +182,7 @@ export function AccountDropdown({
               right: pos.right,
               display: open ? undefined : "none",
             }}
-            className="z-[300] max-h-[min(82vh,680px)] w-[288px] overflow-y-auto overscroll-contain rounded-2xl border border-white/60 bg-white/95 shadow-[0_30px_80px_-24px_rgba(31,31,31,0.6)] backdrop-blur-xl"
+            className="z-300 max-h-[min(82vh,680px)] w-[288px] overflow-y-auto overscroll-contain rounded-2xl border border-white/60 bg-white/95 shadow-[0_30px_80px_-24px_rgba(31,31,31,0.6)] backdrop-blur-xl"
           >
             <div className="flex items-center gap-3 border-b border-ink/[0.07] p-4">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-olive text-sm font-semibold text-bg">
@@ -192,7 +192,7 @@ export function AccountDropdown({
                 <p className="truncate text-[13.5px] font-semibold">{name}</p>
                 <p className="truncate text-[11.5px] text-muted">{email}</p>
                 {roleLabel && (
-                  <span className="mt-1 inline-block rounded-full bg-brass/12 px-2 py-[1px] text-[10px] font-semibold uppercase tracking-wide text-brass">
+                  <span className="mt-1 inline-block rounded-full bg-brass/12 px-2 py-px text-[10px] font-semibold uppercase tracking-wide text-brass">
                     {roleLabel}
                   </span>
                 )}
@@ -246,7 +246,7 @@ export function AccountDropdown({
                       type="button"
                       onClick={() => setReveal(isOpen ? null : g.title)}
                       aria-expanded={isOpen}
-                      className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-ink/80 transition-colors duration-150 hover:bg-ink/[0.06] hover:text-ink"
+                      className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-ink/80 transition-colors duration-150 hover:bg-ink/6 hover:text-ink"
                     >
                       {g.title}
                       <ChevronDown
@@ -282,7 +282,7 @@ export function AccountDropdown({
               <button
                 type="submit"
                 role="menuitem"
-                className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-terracotta transition-colors duration-150 hover:bg-terracotta/[0.08]"
+                className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-terracotta transition-colors duration-150 hover:bg-terracotta/8"
               >
                 <LogOut size={15} strokeWidth={2} />
                 Log out

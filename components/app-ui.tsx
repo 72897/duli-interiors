@@ -81,7 +81,7 @@ export function Panel({
   return (
     <div
       className={
-        "relative overflow-hidden rounded-[18px] border border-white/70 bg-gradient-to-b from-white to-bg/60 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-26px_rgba(31,31,31,0.35)] backdrop-blur-xl " +
+        "relative overflow-hidden rounded-[18px] border border-white/70 bg-linear-to-b from-white to-bg/60 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-26px_rgba(31,31,31,0.35)] backdrop-blur-xl " +
         className
       }
     >
@@ -121,7 +121,7 @@ export function MockNotice({ children }: { children: ReactNode }) {
   // Opaque, not tinted-transparent: this sits over a full-strength photo.
   return (
     <p className="mb-5 flex items-start gap-2 rounded-xl border border-brass/25 bg-[#FBF7EF] px-3.5 py-2.5 text-[12px] leading-relaxed text-muted shadow-[0_10px_30px_-22px_rgba(31,31,31,0.5)]">
-      <span className="mt-[1px] shrink-0 rounded-full bg-brass/20 px-1.5 py-[1px] text-[9px] font-bold uppercase tracking-wide text-brass">
+      <span className="mt-px shrink-0 rounded-full bg-brass/20 px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-brass">
         Preview
       </span>
       {children}

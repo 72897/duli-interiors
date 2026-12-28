@@ -35,7 +35,7 @@ function Toggle({
       >
         <span
           className={
-            "h-5 w-5 rounded-full bg-white shadow-sm transition-transform " +
+            "h-5 w-5 rounded-full bg-white shadow-xs transition-transform " +
             (on ? "translate-x-5" : "translate-x-0")
           }
         />

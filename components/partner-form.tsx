@@ -22,7 +22,7 @@ const CITIES = [
 const initial: PartnerFormState = {};
 
 const field =
-  "h-11 w-full rounded-[9px] border border-stone bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 aria-[invalid=true]:border-terracotta";
+  "h-11 w-full rounded-[9px] border border-stone bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20 aria-invalid:border-terracotta";
 const labelCls = "mb-1.5 block text-[13px] font-medium";
 
 function Submit() {
@@ -62,7 +62,7 @@ export function PartnerForm({ defaultProgram }: { defaultProgram?: ProgramId }) 
     <form action={formAction} noValidate className="space-y-4">
       {state.error && (
         <div
-          className="rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2.5 text-[13px] text-terracotta"
+          className="rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2.5 text-[13px] text-terracotta"
           role="alert"
         >
           {state.error}
@@ -151,7 +151,7 @@ export function PartnerForm({ defaultProgram }: { defaultProgram?: ProgramId }) 
           id="message"
           name="message"
           rows={4}
-          className="w-full rounded-[9px] border border-stone bg-bg p-3 text-sm text-ink transition-colors duration-200 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+          className="w-full rounded-[9px] border border-stone bg-bg p-3 text-sm text-ink transition-colors duration-200 focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20"
         />
       </div>
 

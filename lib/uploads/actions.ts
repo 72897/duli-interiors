@@ -34,7 +34,7 @@ export async function recordUpload(input: {
     return { error: "Invalid file path." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Storage isn’t connected yet." };
 
   const {
@@ -67,7 +67,7 @@ export async function recordUpload(input: {
 
 /** Removes the object from Storage and its metadata row. */
 export async function deleteUpload(uploadId: string, projectId: string) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Storage isn’t connected yet." };
 
   const { data: row, error: readErr } = await supabase
@@ -102,7 +102,7 @@ export async function deleteUpload(uploadId: string, projectId: string) {
  * the caller can see the row.
  */
 export async function getSignedUrl(bucket: string, path: string) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
   const { data } = await supabase.storage.from(bucket).createSignedUrl(path, 60 * 30);
   return data?.signedUrl ?? null;

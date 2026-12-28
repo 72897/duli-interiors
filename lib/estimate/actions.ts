@@ -51,7 +51,7 @@ export async function createEstimate(input: {
   const roles = await getMyRoles();
   if (!isStaffRole(roles)) return { error: "Only staff can create estimates." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const lines = parsed.data.items.map((li, i) => ({
@@ -144,7 +144,7 @@ export async function setEstimateStatus(input: {
     return { error: parsed.error.issues[0]?.message ?? "Invalid request." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { error } = await supabase

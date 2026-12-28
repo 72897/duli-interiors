@@ -43,7 +43,7 @@ export function LeadStatusControl({
         value={value}
         disabled={pending}
         onChange={(e) => onChange(e.target.value)}
-        className="h-9 rounded-lg border border-ink/12 bg-white/80 px-2.5 text-[12.5px] font-medium focus:border-olive focus:outline-none disabled:opacity-60"
+        className="h-9 rounded-lg border border-ink/12 bg-white/80 px-2.5 text-[12.5px] font-medium focus:border-olive focus:outline-hidden disabled:opacity-60"
       >
         {LEAD_STATUSES.map((s) => (
           <option key={s} value={s}>

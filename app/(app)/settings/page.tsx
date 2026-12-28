@@ -7,7 +7,7 @@ import { DeactivateAccount } from "@/components/deactivate-account";
 export const metadata: Metadata = { title: "Settings — Duli Interiors" };
 
 export default async function SettingsPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   let email = "";
   let fullName = "";

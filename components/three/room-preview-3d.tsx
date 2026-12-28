@@ -206,7 +206,7 @@ function Scene({ palette }: { palette: RoomPalette }) {
 /** Rendered when WebGL is unavailable — never a blank grey box. */
 function Fallback() {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-stone/40 to-blush/40">
+    <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-stone/40 to-blush/40">
       <p className="px-6 text-center text-[12.5px] text-muted">
         3D preview needs WebGL — your browser or device has it disabled.
       </p>

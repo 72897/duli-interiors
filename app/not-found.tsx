@@ -23,7 +23,7 @@ export default function NotFound() {
         <PageBackdrop image={BACKDROPS.living} scrim="light" />
 
         <section className="mx-auto flex min-h-screen max-w-[1180px] items-center justify-center px-6 py-32">
-          <div className={`mx-auto max-w-[36rem] px-8 py-12 text-center ${GLASS}`}>
+          <div className={`mx-auto max-w-xl px-8 py-12 text-center ${GLASS}`}>
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brass/12 text-brass ring-1 ring-brass/20">
               <Compass size={26} strokeWidth={1.6} />
             </span>

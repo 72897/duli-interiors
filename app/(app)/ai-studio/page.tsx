@@ -47,7 +47,7 @@ export default async function AIStudioPage() {
                   <li key={p.id}>
                     <a
                       href={`/projects/${p.id}`}
-                      className="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-[13px] transition-colors duration-200 hover:bg-ink/[0.05]"
+                      className="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-[13px] transition-colors duration-200 hover:bg-ink/5"
                     >
                       <span className="min-w-0 truncate">{p.name}</span>
                       <span className="shrink-0 text-[11px] text-muted">

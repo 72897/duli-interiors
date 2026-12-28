@@ -21,7 +21,7 @@ export function AccessDenied({
   applyLabel?: string;
 }) {
   return (
-    <div className={`mx-auto max-w-[34rem] px-8 py-12 text-center ${GLASS}`}>
+    <div className={`mx-auto max-w-136 px-8 py-12 text-center ${GLASS}`}>
       <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-terracotta/10 text-terracotta">
         <ShieldAlert size={26} strokeWidth={1.6} />
       </span>

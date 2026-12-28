@@ -39,13 +39,13 @@ function Stat({
   }[tone];
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-white/70 bg-gradient-to-b from-white to-bg/60 p-5 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-24px_rgba(31,31,31,0.35)] backdrop-blur-xl transition-[transform,box-shadow,border-color] duration-500 ease-premium hover:-translate-y-1 hover:border-brass/40 hover:shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_60px_-28px_rgba(31,31,31,0.45)]">
+    <div className="group relative overflow-hidden rounded-2xl border border-white/70 bg-linear-to-b from-white to-bg/60 p-5 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-24px_rgba(31,31,31,0.35)] backdrop-blur-xl transition-[transform,box-shadow,border-color] duration-500 ease-premium hover:-translate-y-1 hover:border-brass/40 hover:shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_60px_-28px_rgba(31,31,31,0.45)]">
       <span
         aria-hidden
         className={`pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full blur-2xl ${tones.glow}`}
       />
       <span
-        className={`relative grid h-10 w-10 place-items-center rounded-xl bg-white ring-1 ${tones.ring} ${tones.text} shadow-sm`}
+        className={`relative grid h-10 w-10 place-items-center rounded-xl bg-white ring-1 ${tones.ring} ${tones.text} shadow-xs`}
       >
         <Icon size={18} strokeWidth={1.7} />
       </span>
@@ -62,7 +62,7 @@ function Stat({
 
 export default async function AdminOverviewPage() {
   // The layout already gated this; we just render.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const roles = await getMyRoles();
   const isSuper = roles.includes("super_admin");
 
@@ -154,7 +154,7 @@ export default async function AdminOverviewPage() {
           <p className="mt-1.5 text-[13px] text-muted">
             Role management runs through SQL for now. To grant a role:
           </p>
-          <pre className="mt-3 overflow-x-auto rounded-lg bg-ink/[0.04] p-3 text-[11.5px] text-ink">
+          <pre className="mt-3 overflow-x-auto rounded-lg bg-ink/4 p-3 text-[11.5px] text-ink">
 {`insert into public.profile_roles (profile_id, role_id)
 select p.id, r.id
 from public.profiles p, public.roles r

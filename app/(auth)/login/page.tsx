@@ -5,12 +5,13 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Sign in — Duli Interiors" };
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: { redirect?: string };
-}) {
-  const supabase = createSupabaseServerClient();
+export default async function LoginPage(
+  props: {
+    searchParams: Promise<{ redirect?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const {
       data: { user },

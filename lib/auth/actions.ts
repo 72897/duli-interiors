@@ -15,8 +15,8 @@ import {
 const NOT_CONFIGURED =
   "Sign-in isn't connected yet. Add Supabase credentials to enable accounts.";
 
-function siteUrl() {
-  const h = headers();
+async function siteUrl() {
+  const h = await headers();
   const origin =
     h.get("origin") ??
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -37,7 +37,7 @@ export async function signIn(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: NOT_CONFIGURED };
 
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
@@ -64,7 +64,7 @@ export async function signUp(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: NOT_CONFIGURED };
 
   const { error } = await supabase.auth.signUp({
@@ -79,7 +79,7 @@ export async function signUp(
         phone: parsed.data.phone || "",
         city: parsed.data.city || "",
       },
-      emailRedirectTo: `${siteUrl()}/auth/callback`,
+      emailRedirectTo: `${await siteUrl()}/auth/callback`,
     },
   });
   if (error) return { error: error.message };
@@ -98,14 +98,14 @@ export async function signUp(
  * handle_new_user trigger.
  */
 export async function signInWithGoogle(redirectTo?: string): Promise<AuthState> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: NOT_CONFIGURED };
 
   const next = redirectTo && redirectTo.startsWith("/") ? redirectTo : "/dashboard";
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: `${siteUrl()}/auth/callback?redirect=${encodeURIComponent(next)}`,
+      redirectTo: `${await siteUrl()}/auth/callback?redirect=${encodeURIComponent(next)}`,
     },
   });
   if (error) return { error: error.message };
@@ -129,14 +129,14 @@ export async function requestPasswordReset(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: NOT_CONFIGURED };
 
   // Route through /auth/callback so the emailed code is exchanged into a
   // session cookie (PKCE) before landing on the form — /reset-password needs
   // that recovery session for updateUser to work.
   await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${siteUrl()}/auth/callback?redirect=/reset-password`,
+    redirectTo: `${await siteUrl()}/auth/callback?redirect=/reset-password`,
   });
 
   // Deliberately unconditional — see the enumeration note above.
@@ -159,7 +159,7 @@ export async function resetPassword(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: NOT_CONFIGURED };
 
   const { error } = await supabase.auth.updateUser({
@@ -172,7 +172,7 @@ export async function resetPassword(
 
 export async function signOut() {
   if (!isSupabaseConfigured) redirect("/");
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   await supabase?.auth.signOut();
   redirect("/");
 }

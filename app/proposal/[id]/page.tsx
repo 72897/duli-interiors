@@ -26,12 +26,13 @@ const roomLabel = (v: string) =>
  * handoff). Deliberately outside the app chrome so "Save as PDF" produces a
  * clean document. RLS scopes access — an unreadable project 404s.
  */
-export default async function ProposalPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const supabase = createSupabaseServerClient();
+export default async function ProposalPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const {
       data: { user },
@@ -67,7 +68,7 @@ export default async function ProposalPage({
   const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/proposal/${project.id}`;
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] py-10 text-ink print:bg-white print:py-0">
+    <div className="min-h-screen bg-bg py-10 text-ink print:bg-white print:py-0">
       <div className="mx-auto max-w-[820px] px-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <a href={`/projects/${project.id}`} className="text-[13px] text-muted underline underline-offset-2 print:hidden">
@@ -156,7 +157,7 @@ export default async function ProposalPage({
                 </div>
                 <table className="h-max w-full text-[12.5px]">
                   <thead>
-                    <tr className="border-b border-stone text-left text-[10.5px] uppercase tracking-[0.1em] text-muted">
+                    <tr className="border-b border-stone text-left text-[10.5px] uppercase tracking-widest text-muted">
                       <th className="py-2">Room</th>
                       <th className="py-2 text-right">Carpet area</th>
                     </tr>
@@ -189,7 +190,7 @@ export default async function ProposalPage({
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">Estimate</h2>
             <table className="mt-2.5 w-full text-[12.5px]">
               <thead>
-                <tr className="border-b border-stone text-left text-[10.5px] uppercase tracking-[0.1em] text-muted">
+                <tr className="border-b border-stone text-left text-[10.5px] uppercase tracking-widest text-muted">
                   <th className="py-2">Description</th>
                   <th className="py-2 text-right">Amount</th>
                 </tr>

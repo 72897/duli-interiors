@@ -52,7 +52,7 @@ export async function postComment(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Comments aren't available right now." };
 
   const {
@@ -144,7 +144,7 @@ export async function setConsultationStatus(input: {
   const roles = await getMyRoles();
   if (!isStaffRole(roles)) return { error: "Staff only." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const patch: Record<string, unknown> = { status: input.status };
@@ -216,7 +216,7 @@ export async function requestConsultation(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Booking isn't available right now." };
 
   const {

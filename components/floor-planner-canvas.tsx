@@ -273,7 +273,7 @@ export function FloorPlannerCanvas({
                   title={t.label}
                   className={
                     "flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors " +
-                    (active ? "bg-ink text-bg" : "text-ink/75 hover:bg-ink/[0.06]")
+                    (active ? "bg-ink text-bg" : "text-ink/75 hover:bg-ink/6")
                   }
                 >
                   <Icon size={15} strokeWidth={2} />
@@ -323,7 +323,7 @@ export function FloorPlannerCanvas({
         )}
 
         {/* the drawing surface */}
-        <div className="overflow-x-auto rounded-2xl border border-ink/[0.08] bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-xs">
           <div className="min-w-[560px]">
             <svg
               ref={svgRef}
@@ -510,7 +510,7 @@ export function FloorPlannerCanvas({
 
       {/* ── side panel ── */}
       <div className="space-y-4">
-        <div className="rounded-2xl border border-white/60 bg-gradient-to-b from-white to-bg/50 p-4 backdrop-blur-xl">
+        <div className="rounded-2xl border border-white/60 bg-linear-to-b from-white to-bg/50 p-4 backdrop-blur-xl">
           <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
             Carpet area (drawn)
           </p>
@@ -548,7 +548,7 @@ export function FloorPlannerCanvas({
           </div>
         )}
 
-        <div className="rounded-2xl border border-ink/[0.08] bg-white/70 p-3">
+        <div className="rounded-2xl border border-ink/8 bg-white/70 p-3">
           <p className="mb-2 px-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
             Rooms
           </p>
@@ -566,14 +566,14 @@ export function FloorPlannerCanvas({
                     key={room.id}
                     className={
                       "flex items-center gap-2 rounded-lg px-1.5 py-1.5 " +
-                      (isSel ? "bg-olive/[0.1]" : "")
+                      (isSel ? "bg-olive/10" : "")
                     }
                   >
                     <input
                       value={room.name}
                       onChange={(e) => renameRoom(room.id, e.target.value)}
                       onFocus={() => setSelected({ type: "room", id: room.id })}
-                      className="h-8 min-w-0 flex-1 rounded-md border border-ink/10 bg-white px-2 text-[12.5px] focus:border-olive focus:outline-none"
+                      className="h-8 min-w-0 flex-1 rounded-md border border-ink/10 bg-white px-2 text-[12.5px] focus:border-olive focus:outline-hidden"
                     />
                     <span className="shrink-0 text-[11.5px] tabular-nums text-muted">
                       {polygonAreaSqFt(room.points).toLocaleString("en-IN", {
@@ -601,7 +601,7 @@ export function FloorPlannerCanvas({
           <button
             type="button"
             onClick={() => deleteOpening(selected.id)}
-            className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-terracotta/30 text-[12.5px] font-medium text-terracotta hover:bg-terracotta/[0.06]"
+            className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-terracotta/30 text-[12.5px] font-medium text-terracotta hover:bg-terracotta/6"
           >
             <Trash2 size={14} strokeWidth={1.9} /> Delete selected opening
           </button>

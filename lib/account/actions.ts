@@ -47,7 +47,7 @@ export async function updateProfile(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Profiles aren't available right now." };
 
   const {
@@ -80,7 +80,7 @@ export async function updateNotificationPrefs(input: {
   email: boolean;
   whatsapp: boolean;
 }): Promise<{ ok?: boolean; error?: string }> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const {
@@ -105,7 +105,7 @@ export async function updateNotificationPrefs(input: {
  * history stay intact.
  */
 export async function deactivateOwnAccount(): Promise<{ error?: string }> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available right now." };
 
   const {
@@ -136,7 +136,7 @@ export async function setUserVendor(
   if (!isAdminRole(roles)) return { error: "Admins only." };
   if (!z.string().uuid().safeParse(userId).success) return { error: "Invalid user." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { error } = await supabase
@@ -165,7 +165,7 @@ export async function setUserActive(
     return { error: "Invalid user." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available right now." };
 
   const { error } = await supabase

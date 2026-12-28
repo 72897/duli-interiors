@@ -7,7 +7,7 @@ import type { AuthState } from "@/lib/auth/schema";
 const initial: AuthState = {};
 
 const inputCls =
-  "h-[46px] w-full rounded-[9px] border border-stone bg-bg px-3.5 text-sm text-ink transition-colors duration-200 placeholder:text-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 aria-[invalid=true]:border-terracotta";
+  "h-[46px] w-full rounded-[9px] border border-stone bg-bg px-3.5 text-sm text-ink transition-colors duration-200 placeholder:text-muted focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20 aria-invalid:border-terracotta";
 
 const cardCls =
   "w-full max-w-[430px] rounded-[14px] border border-stone bg-surface p-7 shadow-card sm:p-10";
@@ -93,7 +93,7 @@ export function PasswordResetForm({ mode }: { mode: "forgot" | "reset" }) {
 
       {state.error && (
         <div
-          className="mt-[18px] rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2.5 text-[13px] text-terracotta"
+          className="mt-[18px] rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2.5 text-[13px] text-terracotta"
           role="alert"
         >
           {state.error}

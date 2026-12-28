@@ -18,7 +18,7 @@ type Row = {
 };
 
 export default async function AdminUsersPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // Admins read across all profiles (RLS); everyone else is blocked.
   const [{ data }, vendors] = await Promise.all([
@@ -77,7 +77,7 @@ export default async function AdminUsersPage() {
                     <tr
                       key={u.id}
                       className={
-                        "border-b border-ink/[0.05] last:border-0 " +
+                        "border-b border-ink/5 last:border-0 " +
                         (active ? "" : "opacity-60")
                       }
                     >

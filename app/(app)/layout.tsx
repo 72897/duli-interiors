@@ -32,7 +32,7 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // Middleware gates these routes; re-check here so the layout has a trusted
   // user rather than trusting the edge alone.

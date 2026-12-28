@@ -53,7 +53,7 @@ export async function saveFloorPlan(input: {
     return { error: parsed.error.issues[0]?.message ?? "Invalid floor plan." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const {

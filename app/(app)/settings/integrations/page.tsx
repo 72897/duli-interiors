@@ -51,7 +51,7 @@ export default function IntegrationsPage() {
                     "grid h-11 w-11 place-items-center rounded-xl ring-1 " +
                     (connected
                       ? "bg-olive/12 text-olive ring-olive/20"
-                      : "bg-ink/[0.05] text-muted ring-ink/[0.06]")
+                      : "bg-ink/5 text-muted ring-ink/6")
                   }
                 >
                   <Icon size={18} strokeWidth={1.8} />

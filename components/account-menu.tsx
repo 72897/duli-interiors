@@ -56,13 +56,13 @@ export function AccountMenu({
           </div>
 
           <div className="p-1.5">
-            <a role="menuitem" href="/projects" className="block rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-200 hover:bg-ink/[0.06]">
+            <a role="menuitem" href="/projects" className="block rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-200 hover:bg-ink/6">
               My projects
             </a>
-            <a role="menuitem" href="/settings" className="block rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-200 hover:bg-ink/[0.06]">
+            <a role="menuitem" href="/settings" className="block rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-200 hover:bg-ink/6">
               Account settings
             </a>
-            <a role="menuitem" href="/pricing" className="block rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-200 hover:bg-ink/[0.06]">
+            <a role="menuitem" href="/pricing" className="block rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-200 hover:bg-ink/6">
               Plans &amp; pricing
             </a>
           </div>
@@ -71,7 +71,7 @@ export function AccountMenu({
             <button
               type="submit"
               role="menuitem"
-              className="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-[13.5px] text-terracotta transition-colors duration-200 hover:bg-terracotta/[0.08]"
+              className="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-[13.5px] text-terracotta transition-colors duration-200 hover:bg-terracotta/8"
             >
               Sign out
             </button>

@@ -9,7 +9,7 @@ import { CITIES } from "@/lib/types";
 const initial: AuthState = {};
 
 const inputCls =
-  "h-[46px] w-full rounded-[9px] border border-stone bg-bg px-3.5 text-sm text-ink transition-colors duration-200 placeholder:text-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 aria-[invalid=true]:border-terracotta";
+  "h-[46px] w-full rounded-[9px] border border-stone bg-bg px-3.5 text-sm text-ink transition-colors duration-200 placeholder:text-muted focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20 aria-invalid:border-terracotta";
 
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
@@ -84,7 +84,7 @@ export function AuthForm({
 
       {(state.error || googleErr) && (
         <div
-          className="mt-[18px] rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2.5 text-[13px] text-terracotta"
+          className="mt-[18px] rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2.5 text-[13px] text-terracotta"
           role="alert"
         >
           {state.error || googleErr}
@@ -124,7 +124,7 @@ export function AuthForm({
                 {SIGNUP_ROLES.map((r, i) => (
                   <label
                     key={r.value}
-                    className="flex cursor-pointer flex-col rounded-[9px] border border-stone bg-bg px-3 py-2 transition-colors duration-200 has-[:checked]:border-olive has-[:checked]:bg-olive/[0.06]"
+                    className="flex cursor-pointer flex-col rounded-[9px] border border-stone bg-bg px-3 py-2 transition-colors duration-200 has-checked:border-olive has-checked:bg-olive/6"
                   >
                     <span className="flex items-center gap-2">
                       <input

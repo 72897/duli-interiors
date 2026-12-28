@@ -32,10 +32,10 @@ const roomLabel = (v: string) =>
   ROOM_TYPES.find((r) => r.value === v)?.label ?? v;
 
 const field =
-  "h-11 w-full rounded-[9px] border border-stone bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20";
+  "h-11 w-full rounded-[9px] border border-stone bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20";
 const labelCls = "mb-1.5 block text-[13px] font-medium";
 const alertCls =
-  "mt-4 rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2.5 text-[13px] text-terracotta";
+  "mt-4 rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2.5 text-[13px] text-terracotta";
 
 export function ProjectWizard({ initialSpace }: { initialSpace?: string }) {
   const router = useRouter();
@@ -283,7 +283,7 @@ export function ProjectWizard({ initialSpace }: { initialSpace?: string }) {
                     {roomLabel(room.room_type)}
                   </span>
                   <input
-                    className="h-[38px] flex-1 rounded-lg border border-stone bg-bg px-2.5 text-[13.5px] focus:border-olive focus:outline-none"
+                    className="h-[38px] flex-1 rounded-lg border border-stone bg-bg px-2.5 text-[13.5px] focus:border-olive focus:outline-hidden"
                     value={room.room_name}
                     onChange={(e) => nameRoom(i, e.target.value)}
                     placeholder="Optional label (e.g. Master bedroom)"

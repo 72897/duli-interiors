@@ -40,7 +40,7 @@ const STATUS_HEX: Record<Consultation["status"], string> = {
 };
 
 const PILL_CLASS: Record<"neutral" | "brass" | "olive" | "terracotta", string> = {
-  neutral: "bg-ink/[0.06] text-muted",
+  neutral: "bg-ink/6 text-muted",
   brass: "bg-brass/12 text-brass",
   olive: "bg-olive/12 text-olive",
   terracotta: "bg-terracotta/12 text-terracotta",
@@ -218,7 +218,7 @@ function CalendarView({
             <button
               type="button"
               onClick={goToday}
-              className="rounded-full border border-ink/10 px-3 py-1.5 text-[12px] font-medium hover:bg-ink/[0.05]"
+              className="rounded-full border border-ink/10 px-3 py-1.5 text-[12px] font-medium hover:bg-ink/5"
             >
               Today
             </button>
@@ -226,7 +226,7 @@ function CalendarView({
               type="button"
               onClick={() => step(-1)}
               aria-label="Previous month"
-              className="grid h-8 w-8 place-items-center rounded-full border border-ink/10 hover:bg-ink/[0.05]"
+              className="grid h-8 w-8 place-items-center rounded-full border border-ink/10 hover:bg-ink/5"
             >
               <ChevronLeft size={16} strokeWidth={2} />
             </button>
@@ -234,7 +234,7 @@ function CalendarView({
               type="button"
               onClick={() => step(1)}
               aria-label="Next month"
-              className="grid h-8 w-8 place-items-center rounded-full border border-ink/10 hover:bg-ink/[0.05]"
+              className="grid h-8 w-8 place-items-center rounded-full border border-ink/10 hover:bg-ink/5"
             >
               <ChevronRight size={16} strokeWidth={2} />
             </button>
@@ -263,8 +263,8 @@ function CalendarView({
                 className={
                   "flex min-h-[64px] flex-col rounded-lg border p-1.5 text-left transition-colors " +
                   (isSelected
-                    ? "border-olive bg-olive/[0.08]"
-                    : "border-ink/[0.06] hover:bg-ink/[0.03]")
+                    ? "border-olive bg-olive/8"
+                    : "border-ink/6 hover:bg-ink/3")
                 }
               >
                 <span
@@ -348,7 +348,7 @@ export function ConsultationSchedule({
               onClick={() => setView(t.key)}
               className={
                 "flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors " +
-                (active ? "bg-ink text-bg" : "text-ink/75 hover:bg-ink/[0.06]")
+                (active ? "bg-ink text-bg" : "text-ink/75 hover:bg-ink/6")
               }
             >
               <Icon size={15} strokeWidth={2} />

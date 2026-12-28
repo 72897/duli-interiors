@@ -13,11 +13,12 @@ export const metadata: Metadata = {
     "Homes we've designed, built and delivered across India — Delhi, Mumbai, Pune, Bengaluru and beyond.",
 };
 
-export default function OurWorkPage({
-  searchParams,
-}: {
-  searchParams: { city?: string };
-}) {
+export default async function OurWorkPage(
+  props: {
+    searchParams: Promise<{ city?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const city = searchParams.city;
 
   return (
@@ -31,7 +32,7 @@ export default function OurWorkPage({
         <PageBackdrop image={BACKDROPS.living} scrim="light" />
 
         <section className="mx-auto max-w-[1180px] px-6 pb-16 pt-32 md:pt-40">
-          <div className={`mx-auto max-w-[46rem] px-6 py-10 text-center md:px-10 ${GLASS}`}>
+          <div className={`mx-auto max-w-184 px-6 py-10 text-center md:px-10 ${GLASS}`}>
             <Breadcrumbs
               items={[{ label: "Home", href: "/" }, { label: "Our work" }]}
               className="justify-center"

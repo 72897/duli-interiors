@@ -35,7 +35,7 @@ export function ProposalActions({
       </a>
       <a
         href={email}
-        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-ink/15 px-4 text-[13px] font-medium transition-colors hover:bg-ink/[0.05]"
+        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-ink/15 px-4 text-[13px] font-medium transition-colors hover:bg-ink/5"
       >
         <Mail size={15} strokeWidth={2} /> Email
       </a>

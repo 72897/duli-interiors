@@ -36,7 +36,7 @@ export default async function AdminCatalogPage() {
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-ink/[0.05] last:border-0">
+                <tr key={item.id} className="border-b border-ink/5 last:border-0">
                   <td className="px-5 py-3">{item.name}</td>
                   <td className="px-3 py-3 capitalize text-muted">
                     {item.category.replace(/_/g, " ")}

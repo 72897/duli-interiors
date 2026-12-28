@@ -24,7 +24,7 @@ const TONE: Record<string, "neutral" | "brass" | "olive" | "terracotta"> = {
 };
 
 export default async function AdminProjectsPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   const { data } = supabase
     ? await supabase
@@ -65,7 +65,7 @@ export default async function AdminProjectsPage() {
                 </tr>
               ) : (
                 rows.map((p) => (
-                  <tr key={p.id} className="border-b border-ink/[0.05] last:border-0">
+                  <tr key={p.id} className="border-b border-ink/5 last:border-0">
                     <td className="px-5 py-3 font-mono text-[12px] text-muted">
                       {p.code}
                     </td>

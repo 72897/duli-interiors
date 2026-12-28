@@ -35,7 +35,7 @@ export function VendorNav() {
               "shrink-0 cursor-pointer rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-colors duration-200 " +
               (active
                 ? "bg-ink text-bg"
-                : "text-ink/75 hover:bg-ink/[0.06] hover:text-ink")
+                : "text-ink/75 hover:bg-ink/6 hover:text-ink")
             }
           >
             {t.label}

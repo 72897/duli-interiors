@@ -19,7 +19,7 @@ export async function createProject(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: NOT_CONFIGURED };
 
   const {

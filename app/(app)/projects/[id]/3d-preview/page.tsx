@@ -5,11 +5,12 @@ import { Panel, MockNotice } from "@/components/app-ui";
 
 export const metadata: Metadata = { title: "3D Preview — Duli Interiors" };
 
-export default async function ProjectThreeDPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectThreeDPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   await requireProject(params.id);
 
   return (

@@ -101,7 +101,7 @@ function Bar({ label, value, total, color }: { label: string; value: number; tot
 }
 
 export async function AdminAnalytics() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
 
   const [profilesRes, projectsRes, analysesRes, partnersRes, leadsRes, uploadsRes] =

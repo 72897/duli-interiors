@@ -141,7 +141,7 @@ export function DesignChat() {
                           src={mi.imageUrl}
                           alt={`${mi.title} — ${mi.style} ${mi.space}`}
                           loading="lazy"
-                          className="aspect-[4/3] w-full object-cover"
+                          className="aspect-4/3 w-full object-cover"
                         />
                         <div className="p-2">
                           <p className="text-[11.5px] font-semibold">{mi.title}</p>
@@ -209,7 +209,7 @@ export function DesignChat() {
               }
             }}
             placeholder="Describe your room, style and budget…"
-            className="max-h-32 min-h-[46px] flex-1 resize-none rounded-xl border border-stone bg-bg px-3.5 py-3 text-sm text-ink focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+            className="max-h-32 min-h-[46px] flex-1 resize-none rounded-xl border border-stone bg-bg px-3.5 py-3 text-sm text-ink focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20"
           />
           <button
             type="submit"

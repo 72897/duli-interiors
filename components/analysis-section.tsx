@@ -65,7 +65,7 @@ export function AnalysisSection({
   return (
     <div className="mt-3 space-y-4">
       {error && (
-        <p className="rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2 text-[13px] text-terracotta" role="alert">
+        <p className="rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2 text-[13px] text-terracotta" role="alert">
           {error}
         </p>
       )}
@@ -173,7 +173,7 @@ function AnalysisResult({
       </dl>
 
       {warnings.length > 0 && (
-        <div className="mt-4 rounded-lg border border-warning/40 bg-[#C9922E]/[0.08] p-3">
+        <div className="mt-4 rounded-lg border border-warning/40 bg-[#C9922E]/8 p-3">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8a6416]">
             Cannot be confirmed from this file
           </p>

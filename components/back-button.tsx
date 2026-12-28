@@ -35,7 +35,7 @@ export function BackButton() {
       type="button"
       onClick={() => router.back()}
       aria-label="Go back"
-      className="fixed left-4 top-5 z-[130] grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-white/60 bg-white/80 text-ink shadow-[0_10px_30px_-12px_rgba(31,31,31,0.5)] backdrop-blur-xl transition-colors duration-200 hover:bg-white print:hidden"
+      className="fixed left-4 top-5 z-130 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-white/60 bg-white/80 text-ink shadow-[0_10px_30px_-12px_rgba(31,31,31,0.5)] backdrop-blur-xl transition-colors duration-200 hover:bg-white print:hidden"
     >
       <ArrowLeft size={18} strokeWidth={2} />
     </button>,

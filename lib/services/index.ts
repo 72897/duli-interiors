@@ -48,7 +48,7 @@ const img = (id: string, w = 800) =>
 
 // ── User & roles (REAL) ─────────────────────────────────────
 export async function getCurrentUser(): Promise<UserProfile | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
 
   const {
@@ -104,7 +104,7 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
  * column doesn't exist yet (0011 not applied) so the app keeps working.
  */
 export async function isCurrentUserDeactivated(): Promise<boolean> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return false;
   const {
     data: { user },
@@ -122,7 +122,7 @@ export async function isCurrentUserDeactivated(): Promise<boolean> {
 
 /** REAL — reads profile_roles/roles (RLS: self-select allowed). */
 export async function getMyRoles(): Promise<Role[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const {
     data: { user },
@@ -174,7 +174,7 @@ const toProject = (r: Row): Project => ({
 });
 
 export async function getProjects(): Promise<Project[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const user = await getCurrentUser();
   if (!supabase || !user) return [];
 
@@ -190,7 +190,7 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getProjectById(id: string): Promise<Project | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
   const { data } = await supabase
     .from("projects")
@@ -257,7 +257,7 @@ export async function getCatalogItems(filters?: {
   city?: string;
   q?: string;
 }): Promise<CatalogItem[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // Real table first; fall back to mock when it's empty or not yet applied.
   let items = MOCK_CATALOG;
@@ -288,7 +288,7 @@ const CATALOG_COLS =
 
 /** The caller's linked vendor org id (profiles.vendor_id), or null. */
 export async function getMyVendorId(): Promise<string | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
   const {
     data: { user },
@@ -304,7 +304,7 @@ export async function getMyVendorId(): Promise<string | null> {
 
 /** The caller's own catalog items (drafts included — RLS scopes to their org). */
 export async function getMyVendorItems(): Promise<CatalogItem[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const vid = await getMyVendorId();
   if (!vid) return [];
@@ -330,7 +330,7 @@ export type ProjectSelection = {
 
 /** Products a customer/designer has added to a project, with catalog detail. */
 export async function getProjectItems(projectId: string): Promise<ProjectSelection[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("project_items")
@@ -373,7 +373,7 @@ export async function getMaterials(): Promise<Material[]> {
 }
 
 export async function getVendors(): Promise<Vendor[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const { data } = await supabase
       .from("vendors")
@@ -411,7 +411,7 @@ export type Lead = {
 
 /** Sales lead pipeline (RLS: sales/PM/admin). */
 export async function getLeads(): Promise<Lead[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("leads")
@@ -446,7 +446,7 @@ export type Client = {
 
 /** Customers who have projects (RLS-scoped: admins see all, staff see theirs). */
 export async function getClients(): Promise<Client[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const { data: projs } = await supabase
     .from("projects")
@@ -484,7 +484,7 @@ export type WorkOrder = {
 
 /** Projects assigned to the caller (member); admins see all. */
 export async function getWorkOrders(): Promise<WorkOrder[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const {
     data: { user },
@@ -522,7 +522,7 @@ export type VendorPlacement = {
 
 /** Where the caller's products have been specified on projects (aggregates). */
 export async function getVendorPlacements(): Promise<VendorPlacement[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return [];
   const { data, error } = await supabase.rpc("my_vendor_placements");
   if (error || !data) return [];
@@ -536,7 +536,7 @@ export async function getVendorPlacements(): Promise<VendorPlacement[]> {
 
 /** The caller's own linked vendor org (null if not linked or table missing). */
 export async function getMyVendor(): Promise<Vendor | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
   const vid = await getMyVendorId();
   if (!vid) return null;
@@ -619,7 +619,7 @@ const ESTIMATE_COLS =
   "id, project_id, title, status, subtotal, tax, discount, total, currency, created_at, updated_at, estimate_items(id, room_id, room_name, category, description, quantity, unit, unit_rate, amount, sort_order)";
 
 export async function getEstimate(projectId: string): Promise<Estimate> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const { data } = await supabase
       .from("estimates")
@@ -635,7 +635,7 @@ export async function getEstimate(projectId: string): Promise<Estimate> {
 }
 
 export async function getEstimates(): Promise<Estimate[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const { data } = await supabase
       .from("estimates")
@@ -650,7 +650,7 @@ export async function getEstimates(): Promise<Estimate[]> {
 
 // ── Collaboration (real; posting is a live write-path) ──────
 export async function getComments(projectId: string): Promise<Comment[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     // RLS hides internal notes from customers, so this is safe to select as-is.
     const { data, error } = await supabase
@@ -683,7 +683,7 @@ export async function getComments(projectId: string): Promise<Comment[]> {
   return mockComments(projectId);
 }
 export async function getActivity(projectId: string): Promise<ActivityLog[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const { data, error } = await supabase
       .from("project_activity_logs")
@@ -723,7 +723,7 @@ export async function getActivity(projectId: string): Promise<ActivityLog[]> {
  * awaiting sign-off. No separate table; the review state IS the approval.
  */
 export async function getApprovals(): Promise<Approval[]> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return mockApprovals();
 
   const { data: projects, error } = await supabase
@@ -770,7 +770,7 @@ export async function getNotifications(): Promise<Notification[]> {
   const user = await getCurrentUser();
   if (!user) return [];
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const { data, error } = await supabase
       .from("notifications")
@@ -800,7 +800,7 @@ export async function getConsultations(): Promise<Consultation[]> {
   const user = await getCurrentUser();
   if (!user) return [];
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     // RLS scopes to your own rows (plus staff see all, per consultations_select).
     // Enriched: customer_name (0018) so staff know whose it is, and the linked

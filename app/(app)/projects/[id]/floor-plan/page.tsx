@@ -8,11 +8,12 @@ import { Panel, SectionTitle } from "@/components/app-ui";
 
 export const metadata: Metadata = { title: "Floor Plan — Duli Interiors" };
 
-export default async function ProjectFloorPlanPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectFloorPlanPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const { project } = await requireProject(params.id);
   const [uploads, plan] = await Promise.all([
     loadUploads(project.id),

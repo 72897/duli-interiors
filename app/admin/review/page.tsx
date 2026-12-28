@@ -40,7 +40,7 @@ const when = (iso: string) =>
   });
 
 export default async function AdminReviewPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // Projects awaiting a designer to pick them up, and AI analyses awaiting
   // sign-off before the customer relies on them. RLS lets admins read across all.

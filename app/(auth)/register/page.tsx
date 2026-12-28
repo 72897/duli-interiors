@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RegisterPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (supabase) {
     const {
       data: { user },

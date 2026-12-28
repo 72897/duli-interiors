@@ -32,7 +32,7 @@ const when = (iso: string) =>
   });
 
 export default async function AdminAIJobsPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   const { data } = supabase
     ? await supabase
@@ -85,7 +85,7 @@ export default async function AdminAIJobsPage() {
                 </tr>
               ) : (
                 rows.map((j) => (
-                  <tr key={j.id} className="border-b border-ink/[0.05] last:border-0">
+                  <tr key={j.id} className="border-b border-ink/5 last:border-0">
                     <td className="px-5 py-3 capitalize">{j.kind.replace(/_/g, " ")}</td>
                     <td className="px-3 py-3">
                       <Pill tone={TONE[j.status] ?? "neutral"}>{j.status}</Pill>

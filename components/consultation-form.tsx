@@ -12,7 +12,7 @@ import { CITIES } from "@/lib/types";
 const initial: ConsultationState = {};
 
 const fieldCls =
-  "h-11 w-full rounded-xl border border-ink/10 bg-white/70 px-3.5 text-[13.5px] text-ink focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20";
+  "h-11 w-full rounded-xl border border-ink/10 bg-white/70 px-3.5 text-[13.5px] text-ink focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20";
 
 const MODES = [
   { value: "call", label: "Phone call", icon: Phone },
@@ -65,7 +65,7 @@ export function ConsultationForm({
   return (
     <form ref={formRef} action={formAction} className="space-y-4">
       {state.error && (
-        <p className="rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2 text-[12.5px] text-terracotta" role="alert">
+        <p className="rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2 text-[12.5px] text-terracotta" role="alert">
           {state.error}
         </p>
       )}
@@ -79,7 +79,7 @@ export function ConsultationForm({
             return (
               <label
                 key={m.value}
-                className="relative flex cursor-pointer items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3.5 py-2 text-[12.5px] transition-colors duration-200 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-bg"
+                className="relative flex cursor-pointer items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3.5 py-2 text-[12.5px] transition-colors duration-200 has-checked:border-ink has-checked:bg-ink has-checked:text-bg"
               >
                 {/* Visually hidden but kept IN PLACE (absolute within this
                     relative label) — a plain sr-only radio positions near the
@@ -164,7 +164,7 @@ export function ConsultationForm({
           rows={2}
           maxLength={1000}
           placeholder="What you'd like to discuss…"
-          className="w-full resize-none rounded-xl border border-ink/10 bg-white/70 px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+          className="w-full resize-none rounded-xl border border-ink/10 bg-white/70 px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20"
         />
       </div>
 

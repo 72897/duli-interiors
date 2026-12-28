@@ -9,7 +9,7 @@ import { CATALOG_CATEGORIES, BUDGET_TIERS } from "@/lib/types";
 const initial: CatalogItemState = {};
 
 const fieldCls =
-  "h-10 w-full rounded-lg border border-ink/10 bg-white/70 px-3 text-[13px] text-ink placeholder:text-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 aria-[invalid=true]:border-terracotta";
+  "h-10 w-full rounded-lg border border-ink/10 bg-white/70 px-3 text-[13px] text-ink placeholder:text-muted focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20 aria-invalid:border-terracotta";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -50,7 +50,7 @@ export function CatalogItemForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="w-full rounded-2xl border border-white/70 bg-gradient-to-b from-white to-bg/60 p-5 backdrop-blur-xl"
+      className="w-full rounded-2xl border border-white/70 bg-linear-to-b from-white to-bg/60 p-5 backdrop-blur-xl"
     >
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-[14px] font-semibold">Add a design</h3>
@@ -69,7 +69,7 @@ export function CatalogItemForm() {
         </p>
       )}
       {state.error && (
-        <p className="mb-3 rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2 text-[12.5px] text-terracotta" role="alert">
+        <p className="mb-3 rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2 text-[12.5px] text-terracotta" role="alert">
           {state.error}
         </p>
       )}

@@ -27,11 +27,12 @@ const SECTIONS: { bucket: UploadBucket; title: string; blurb: string }[] = [
   },
 ];
 
-export default async function ProjectFilesPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectFilesPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const { project } = await requireProject(params.id);
   const uploads = await loadUploads(project.id);
   const byBucket = (b: string) => uploads.filter((u) => u.bucket === b);

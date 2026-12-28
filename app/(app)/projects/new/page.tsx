@@ -5,11 +5,12 @@ import { ROOM_TYPES } from "@/lib/projects/schema";
 
 export const metadata: Metadata = { title: "New project — Duli Interiors" };
 
-export default function NewProjectPage({
-  searchParams,
-}: {
-  searchParams: { space?: string };
-}) {
+export default async function NewProjectPage(
+  props: {
+    searchParams: Promise<{ space?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // Coming from an idea template? Pre-add that room to the brief.
   const initialSpace = ROOM_TYPES.some((r) => r.value === searchParams.space)
     ? searchParams.space

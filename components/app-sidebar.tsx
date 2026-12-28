@@ -92,7 +92,7 @@ function NavLink({
           ? "bg-ink text-bg shadow-[0_10px_24px_-14px_rgba(31,31,31,0.9)]"
           : tone === "brass"
             ? "text-brass hover:bg-brass/10"
-            : "text-ink/75 hover:bg-ink/[0.06] hover:text-ink")
+            : "text-ink/75 hover:bg-ink/6 hover:text-ink")
       }
     >
       <Icon
@@ -156,7 +156,7 @@ export function AppSidebar({
       <Section title="Account" items={ACCOUNT} pathname={pathname} onNavigate={close} />
 
       {(showAdmin || showVendor) && (
-        <div className="mt-auto border-t border-ink/[0.08] pt-4">
+        <div className="mt-auto border-t border-ink/8 pt-4">
           <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-brass/80">
             {roleLabel ?? "Staff"}
           </p>
@@ -211,7 +211,7 @@ export function AppSidebar({
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/40 backdrop-blur-xs"
             onClick={close}
             aria-hidden
           />
@@ -223,7 +223,7 @@ export function AppSidebar({
               type="button"
               onClick={close}
               aria-label="Close navigation"
-              className="mb-3 ml-auto grid h-9 w-9 cursor-pointer place-items-center rounded-full text-ink hover:bg-ink/[0.06]"
+              className="mb-3 ml-auto grid h-9 w-9 cursor-pointer place-items-center rounded-full text-ink hover:bg-ink/6"
             >
               <X size={17} strokeWidth={2} />
             </button>

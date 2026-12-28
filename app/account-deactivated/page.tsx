@@ -24,8 +24,8 @@ export default function AccountDeactivatedPage() {
       <main data-app-ui className="font-sans text-ink">
         <PageBackdrop image={BACKDROPS.minimal} scrim="light" />
         <section className="mx-auto flex min-h-screen max-w-[1180px] items-center justify-center px-6 py-32">
-          <div className={`mx-auto max-w-[34rem] px-8 py-12 text-center ${GLASS}`}>
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ink/[0.06] text-muted">
+          <div className={`mx-auto max-w-136 px-8 py-12 text-center ${GLASS}`}>
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ink/6 text-muted">
               <UserX size={26} strokeWidth={1.6} />
             </span>
             <h1 className="mt-5 font-serif text-[28px] leading-tight sm:text-[32px]">

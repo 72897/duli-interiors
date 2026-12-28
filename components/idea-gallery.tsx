@@ -16,7 +16,7 @@ type SpaceFilter = "all" | Space;
 type StyleFilter = "all" | Style;
 
 const selectCls =
-  "h-9 cursor-pointer rounded-full border border-stone bg-surface px-3 text-[13px] text-ink transition-colors duration-200 hover:border-olive focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20";
+  "h-9 cursor-pointer rounded-full border border-stone bg-surface px-3 text-[13px] text-ink transition-colors duration-200 hover:border-olive focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20";
 
 export function IdeaGallery({ limit }: { limit?: number }) {
   const [space, setSpace] = useState<SpaceFilter>("all");
@@ -98,7 +98,7 @@ export function IdeaGallery({ limit }: { limit?: number }) {
               href={`/ideas/${t.slug}`}
               className="group cursor-pointer overflow-hidden rounded-xl border border-stone bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-olive"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-4/3 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={thumbUrl(t.photoId)}

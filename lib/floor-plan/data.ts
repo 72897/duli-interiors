@@ -8,7 +8,7 @@ import { EMPTY_PLAN, polygonAreaSqFt, type FloorPlanData, type FpRoom } from "./
  * in-memory either way; only saving needs the table.
  */
 export async function getFloorPlan(projectId: string): Promise<FloorPlanData> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return EMPTY_PLAN;
 
   const { data, error } = await supabase
@@ -41,7 +41,7 @@ export async function getFloorPlanAreas(
   const out: Record<string, FloorPlanSummary> = {};
   if (projectIds.length === 0) return out;
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return out;
 
   const { data, error } = await supabase

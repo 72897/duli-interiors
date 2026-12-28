@@ -16,11 +16,12 @@ const TIER_TONE: Record<BudgetTier, "neutral" | "brass" | "olive"> = {
   luxury: "olive",
 };
 
-export default async function ProjectCatalogPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectCatalogPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const { project } = await requireProject(params.id);
   const [items, selections] = await Promise.all([
     getCatalogItems(),
@@ -47,11 +48,11 @@ export default async function ProjectCatalogPage({
                 src={item.imageUrl}
                 alt=""
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-premium group-hover:scale-[1.05]"
+                className="h-full w-full object-cover transition-transform duration-900 ease-premium group-hover:scale-[1.05]"
               />
               <span
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent"
+                className="absolute inset-0 bg-linear-to-t from-ink/45 to-transparent"
               />
               <span className="absolute left-3 top-3">
                 <Pill tone={TIER_TONE[item.budgetTier]}>{item.budgetTier}</Pill>

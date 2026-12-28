@@ -30,10 +30,10 @@ export function PageBackdrop({
         style={{ backgroundImage: `url('${image}')` }}
       />
       {scrim === "light" && (
-        <div aria-hidden className="fixed inset-0 -z-10 bg-[#F8F7F4]/[0.05]" />
+        <div aria-hidden className="fixed inset-0 -z-10 bg-bg/5" />
       )}
       {scrim === "dark" && (
-        <div aria-hidden className="fixed inset-0 -z-10 bg-[#1f1f1f]/[0.05]" />
+        <div aria-hidden className="fixed inset-0 -z-10 bg-ink/5" />
       )}
     </>
   );

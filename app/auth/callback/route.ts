@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get("redirect") ?? "/dashboard";
 
   if (code) {
-    const supabase = createSupabaseServerClient();
+    const supabase = await createSupabaseServerClient();
     if (supabase) {
       const { error } = await supabase.auth.exchangeCodeForSession(code);
       if (!error) return NextResponse.redirect(`${origin}${next}`);

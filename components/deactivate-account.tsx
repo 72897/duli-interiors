@@ -22,7 +22,7 @@ export function DeactivateAccount() {
     });
 
   return (
-    <div className="rounded-2xl border border-terracotta/25 bg-terracotta/[0.04] p-6">
+    <div className="rounded-2xl border border-terracotta/25 bg-terracotta/4 p-6">
       <h2 className="text-[15px] font-semibold text-terracotta">Deactivate account</h2>
       <p className="mt-1.5 max-w-[62ch] text-[12.5px] leading-relaxed text-muted">
         This signs you out and locks your account. Your projects and history are

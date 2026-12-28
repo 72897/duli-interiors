@@ -19,7 +19,7 @@ export function ModelShowcase({
   return (
     <div
       className={
-        "relative overflow-hidden rounded-2xl border border-stone bg-gradient-to-br from-white to-bg " +
+        "relative overflow-hidden rounded-2xl border border-stone bg-linear-to-br from-white to-bg " +
         className
       }
     >

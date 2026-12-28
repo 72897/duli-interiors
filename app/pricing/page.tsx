@@ -42,7 +42,7 @@ export default function PricingPage() {
       <main data-app-ui className="font-sans text-ink">
         <PageBackdrop image={BACKDROPS.minimal} scrim="light" />
         <section className="mx-auto max-w-[1180px] px-6 pb-16 pt-32 md:pt-40">
-          <div className={`mx-auto max-w-[46rem] px-6 py-10 text-center md:px-10 ${GLASS}`}>
+          <div className={`mx-auto max-w-184 px-6 py-10 text-center md:px-10 ${GLASS}`}>
             <p
               data-reveal="up"
               className="text-[13px] font-semibold uppercase tracking-[0.16em] text-brass"

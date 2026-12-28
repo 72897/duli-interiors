@@ -23,11 +23,12 @@ const STATUS_TONE: Record<EstimateStatus, "neutral" | "brass" | "olive" | "terra
   expired: "neutral",
 };
 
-export default async function ProjectEstimatePage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectEstimatePage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const [{ project }, roles] = await Promise.all([
     requireProject(params.id),
     getMyRoles(),
@@ -152,7 +153,7 @@ export default async function ProjectEstimatePage({
               </thead>
               <tbody>
                 {items.map((li) => (
-                  <tr key={li.id} className="border-t border-ink/[0.05]">
+                  <tr key={li.id} className="border-t border-ink/5">
                     <td className="px-5 py-2.5">
                       {li.description}
                       <span className="ml-1.5 text-[11px] capitalize text-muted">
@@ -192,7 +193,7 @@ export default async function ProjectEstimatePage({
             <dt className="text-muted">Tax (placeholder)</dt>
             <dd className="tabular-nums">{inr(estimate.tax)}</dd>
           </div>
-          <div className="flex justify-between border-t border-ink/[0.09] pt-2 font-semibold">
+          <div className="flex justify-between border-t border-ink/9 pt-2 font-semibold">
             <dt>Total</dt>
             <dd className="font-serif text-[19px] tabular-nums">
               {inr(estimate.total)}

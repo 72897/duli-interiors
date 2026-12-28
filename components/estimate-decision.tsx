@@ -40,7 +40,7 @@ export function EstimateDecision({
 
   if (result === "approved") {
     return (
-      <div className="flex items-center gap-2.5 rounded-2xl border border-olive/30 bg-olive/[0.08] px-5 py-4 text-[13.5px]">
+      <div className="flex items-center gap-2.5 rounded-2xl border border-olive/30 bg-olive/8 px-5 py-4 text-[13.5px]">
         <Check size={17} strokeWidth={2.2} className="text-olive" />
         <span>
           <span className="font-semibold">You approved this estimate.</span> Your
@@ -66,7 +66,7 @@ export function EstimateDecision({
   if (result !== "sent") return null;
 
   return (
-    <div className="rounded-2xl border border-white/70 bg-gradient-to-b from-white to-bg/60 p-5 backdrop-blur-xl">
+    <div className="rounded-2xl border border-white/70 bg-linear-to-b from-white to-bg/60 p-5 backdrop-blur-xl">
       <p className="text-[14px] font-semibold">Happy with this estimate?</p>
       <p className="mt-0.5 text-[12.5px] text-muted">
         Approve to move ahead, or tell us what you&apos;d like changed.
@@ -78,7 +78,7 @@ export function EstimateDecision({
           onChange={(e) => setNote(e.target.value)}
           rows={3}
           placeholder="What would you like changed? (optional)"
-          className="mt-3 w-full rounded-xl border border-ink/10 bg-white/80 px-3 py-2 text-[13px] focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20"
+          className="mt-3 w-full rounded-xl border border-ink/10 bg-white/80 px-3 py-2 text-[13px] focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20"
         />
       )}
 
@@ -96,7 +96,7 @@ export function EstimateDecision({
             type="button"
             disabled={pending}
             onClick={() => decide("revision_requested")}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-terracotta/40 px-4 text-[13px] font-medium text-terracotta hover:bg-terracotta/[0.06] disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-terracotta/40 px-4 text-[13px] font-medium text-terracotta hover:bg-terracotta/6 disabled:opacity-60"
           >
             <MessageSquare size={15} strokeWidth={2} /> Send change request
           </button>
@@ -104,7 +104,7 @@ export function EstimateDecision({
           <button
             type="button"
             onClick={() => setNoteOpen(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/15 px-4 text-[13px] font-medium text-ink hover:bg-ink/[0.05]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/15 px-4 text-[13px] font-medium text-ink hover:bg-ink/5"
           >
             <MessageSquare size={15} strokeWidth={2} /> Request changes
           </button>

@@ -65,7 +65,7 @@ const inr = (n: number) =>
   }).format(n);
 
 const cell =
-  "h-9 w-full rounded-lg border border-ink/10 bg-white/70 px-2.5 text-[12.5px] focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20";
+  "h-9 w-full rounded-lg border border-ink/10 bg-white/70 px-2.5 text-[12.5px] focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20";
 
 export function EstimateBuilder({
   projectId,
@@ -156,7 +156,7 @@ export function EstimateBuilder({
           onClick={openBlank}
           className={
             hasSeeds
-              ? "inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/15 px-4 text-[13px] font-medium text-ink hover:bg-ink/[0.05]"
+              ? "inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/15 px-4 text-[13px] font-medium text-ink hover:bg-ink/5"
               : "btn-solid h-10 text-[13px]"
           }
         >
@@ -167,12 +167,12 @@ export function EstimateBuilder({
   }
 
   return (
-    <div className="rounded-2xl border border-white/70 bg-gradient-to-b from-white to-bg/60 p-5 backdrop-blur-xl">
+    <div className="rounded-2xl border border-white/70 bg-linear-to-b from-white to-bg/60 p-5 backdrop-blur-xl">
       <div className="mb-3 flex items-center justify-between">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="h-9 w-[min(320px,60%)] rounded-lg border border-ink/10 bg-white/70 px-3 text-[14px] font-semibold focus:border-olive focus:outline-none"
+          className="h-9 w-[min(320px,60%)] rounded-lg border border-ink/10 bg-white/70 px-3 text-[14px] font-semibold focus:border-olive focus:outline-hidden"
         />
         <button
           type="button"
@@ -186,7 +186,7 @@ export function EstimateBuilder({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-[12.5px]">
           <thead>
-            <tr className="text-left text-[10.5px] uppercase tracking-[0.1em] text-muted">
+            <tr className="text-left text-[10.5px] uppercase tracking-widest text-muted">
               <th className="px-1 py-1 font-semibold">Room</th>
               <th className="px-1 py-1 font-semibold">Category</th>
               <th className="px-1 py-1 font-semibold">Description</th>

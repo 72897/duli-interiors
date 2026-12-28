@@ -59,7 +59,7 @@ export default async function BillingPage() {
         </p>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/[0.07]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-olive to-brass"
+            className="h-full rounded-full bg-linear-to-r from-olive to-brass"
             style={{ width: `${pct}%` }}
           />
         </div>

@@ -52,7 +52,7 @@ export function ProjectSelections({
 
   return (
     <div>
-      <ul className="divide-y divide-ink/[0.06]">
+      <ul className="divide-y divide-ink/6">
         {list.map((it) => (
           <li key={it.id} className="flex items-center gap-3 py-3">
             {it.imageUrl && (
@@ -76,7 +76,7 @@ export function ProjectSelections({
                 disabled={pending || it.quantity <= 1}
                 onClick={() => setQty(it.id, it.quantity - 1)}
                 aria-label="Decrease"
-                className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-ink/10 text-muted hover:bg-ink/[0.06] disabled:opacity-40"
+                className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-ink/10 text-muted hover:bg-ink/6 disabled:opacity-40"
               >
                 <Minus size={13} strokeWidth={2} />
               </button>
@@ -86,7 +86,7 @@ export function ProjectSelections({
                 disabled={pending}
                 onClick={() => setQty(it.id, it.quantity + 1)}
                 aria-label="Increase"
-                className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-ink/10 text-muted hover:bg-ink/[0.06] disabled:opacity-40"
+                className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-ink/10 text-muted hover:bg-ink/6 disabled:opacity-40"
               >
                 <Plus size={13} strokeWidth={2} />
               </button>
@@ -106,7 +106,7 @@ export function ProjectSelections({
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex items-center justify-between border-t border-ink/[0.09] pt-3">
+      <div className="mt-3 flex items-center justify-between border-t border-ink/9 pt-3">
         <span className="text-[13px] text-muted">
           {list.length} product{list.length === 1 ? "" : "s"} · products only, before labour
         </span>

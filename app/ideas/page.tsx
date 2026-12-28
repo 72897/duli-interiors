@@ -25,7 +25,7 @@ export default function IdeasPage() {
         <PageBackdrop image={BACKDROPS.minimal} scrim="light" />
 
         <section className="mx-auto max-w-[1180px] px-6 pb-14 pt-32 md:pt-40">
-          <div className={`mx-auto max-w-[46rem] px-6 py-10 text-center md:px-10 ${GLASS}`}>
+          <div className={`mx-auto max-w-184 px-6 py-10 text-center md:px-10 ${GLASS}`}>
             <Breadcrumbs
               items={[{ label: "Home", href: "/" }, { label: "Design Ideas" }]}
               className="justify-center"

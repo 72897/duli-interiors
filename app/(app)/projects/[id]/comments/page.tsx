@@ -15,11 +15,12 @@ const when = (iso: string) =>
     hour12: true,
   });
 
-export default async function ProjectCommentsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProjectCommentsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const { project } = await requireProject(params.id);
   const [comments, roles] = await Promise.all([
     getComments(project.id),

@@ -29,7 +29,7 @@ export async function addItemToProject(input: {
   const parsed = addSchema.safeParse(input);
   if (!parsed.success) return { error: "Invalid selection." };
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const {
@@ -76,7 +76,7 @@ export async function removeProjectItem(input: {
   if (!z.string().uuid().safeParse(input.id).success) {
     return { error: "Invalid item." };
   }
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { error } = await supabase.from("project_items").delete().eq("id", input.id);
@@ -96,7 +96,7 @@ export async function setProjectItemQuantity(input: {
   if (!z.string().uuid().safeParse(input.id).success || !q.success) {
     return { error: "Invalid quantity." };
   }
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   if (!supabase) return { error: "Not available." };
 
   const { error } = await supabase

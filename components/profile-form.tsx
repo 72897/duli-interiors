@@ -7,7 +7,7 @@ import { CITIES } from "@/lib/types";
 const initial: ProfileState = {};
 
 const fieldCls =
-  "h-11 w-full rounded-xl border border-ink/10 bg-white/70 px-3.5 text-[13.5px] text-ink placeholder:text-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 aria-[invalid=true]:border-terracotta";
+  "h-11 w-full rounded-xl border border-ink/10 bg-white/70 px-3.5 text-[13.5px] text-ink placeholder:text-muted focus:border-olive focus:outline-hidden focus:ring-2 focus:ring-olive/20 aria-invalid:border-terracotta";
 
 const CONTACT = [
   { value: "email", label: "Email" },
@@ -49,7 +49,7 @@ export function ProfileForm({
         </p>
       )}
       {state.error && (
-        <p className="rounded-lg border border-terracotta/40 bg-terracotta/[0.08] px-3 py-2 text-[12.5px] text-terracotta" role="alert">
+        <p className="rounded-lg border border-terracotta/40 bg-terracotta/8 px-3 py-2 text-[12.5px] text-terracotta" role="alert">
           {state.error}
         </p>
       )}
